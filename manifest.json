@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Search",
+  "version": "1.3",
+  "description": "Quick tab search overlay with Ctrl+Space",
+  "permissions": [
+    "tabs",
+    "scripting"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "commands": {
+    "open-tab-search": {
+      "suggested_key": {
+        "default": "Ctrl+Space"
+      },
+      "description": "Open tab search overlay"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{259aa319-cae9-433a-a6ff-978b01a416d7}",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": []
+      }
+    }
+  }
+}
